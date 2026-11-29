@@ -13,3 +13,10 @@ TIM2：ARR=1000-1（一组波1ms）
 TIM3：ARR=20000-1（一组博20ms，因为舵机50Hz，1s/50Hz=20ms）
       CRR：20ms*180=3600ms实现角度0~180度（-90度~90度） CRR 500~2500（微秒） -> 角度每20ms +1/-1度
            CRR=500+20000*角度/180
+homework2.3完成的是作业3：
+用轮询的方式，raw存数字信号，volt存模拟信号
+用HAL_ADCEx_Calibration_Start启动ADC1
+用HAL_ADC_Start启动本次循环的转换，用HAL_ADC_Stop结束
+用HAL_ADC_PollForCoversion等待转换
+用HAL_ADC_GetValue给raw赋值
+volt=raw*3.3/4095
