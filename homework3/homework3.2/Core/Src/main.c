@@ -48,7 +48,7 @@ DMA_HandleTypeDef hdma_usart1_tx;
 volatile uint8_t tx_buf[33]; //place what send
 volatile uint8_t rx1_buf[33],rx2_buf[33]; //place what receive:zhentouangle CRC
 volatile uint8_t c; //place every character
-volatile uint8_t len1=0,len2=0,len,max=0;
+volatile uint8_t len1=0,len2=0,max=0;
 volatile uint8_t flag1=0,flag2=0;
 volatile uint8_t i=0,j=0,k=0,imax=0;
 //volatile uint8_t tx_done=0; //change in callback
@@ -114,14 +114,6 @@ int main(void)
     /* USER CODE BEGIN 3 */
 		if(flag2){ //have collected 2 string
 			flag1=0;flag2=0; //reset
-			//len=min
-			uint8_t len;
-			if(len1<len2){
-				len=len1;
-			}
-			else{
-				len=len2;
-			}
 			//find same part meiju all probale lenth
 			for(i=0;i<len1;i++){
 				for(j=0;j<len2;j++){
