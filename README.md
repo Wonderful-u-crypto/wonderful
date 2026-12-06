@@ -1,1 +1,10 @@
-第x次作业存放在分支homeworkx中
+homework3分支存放了第三次培训的作业
+homework3.1.1存放作业1的串口版：
+homework3.2存放作业2：
+在HAL_UART_RxCpltCallback回调函数里面实现两个字符串的存放：
+HAL_UART_Receive_DMA每次接收一个字母（1B）并把该字母存放在c（uint8_t型）里
+flag1/2分别标志第1/2个字符串是否被放好，2放好了也就代表着全放好了
+在main里面实现枚举所有位置求最长相同子序列：
+当flag2置1时开始
+枚举每种可能，i是第一个字符串起始位置，j是第二个，k是长度（i要在j外 且 k>max才更新max，因为相同长度的相同子序列只输出在1中先出现的）
+HAL_UART_Transmit_DMA上传结果
