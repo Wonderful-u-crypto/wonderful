@@ -1,5 +1,12 @@
 homework3分支存放了第三次培训的作业
 homework3.1.1存放作业1的串口版：
+HAL_UART_Receive_DMA接收vofa传来的数据
+HAL_UART_RxCpltCallback判断有没有收到，收到rx_done置1
+CRC08_Calculate进行CRC8校验，所得crc和rx_buf[2]比较
+HAL_UART_Transmit_DMA返回结果
+
+homework3.1.2存放作业1的虚拟串口版：
+
 homework3.2存放作业2：
 在HAL_UART_RxCpltCallback回调函数里面实现两个字符串的存放：
 HAL_UART_Receive_DMA每次接收一个字母（1B）并把该字母存放在c（uint8_t型）里
