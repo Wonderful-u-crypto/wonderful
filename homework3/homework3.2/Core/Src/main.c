@@ -102,7 +102,7 @@ int main(void)
   MX_DMA_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-	HAL_UART_Receive_DMA(&huart1,(uint8_t*)c,1); //ready to receive
+	HAL_UART_Receive_DMA(&huart1,(uint8_t*)&c,1); //ready to receive
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -125,6 +125,7 @@ int main(void)
 			//find same part meiju all probale lenth
 			for(i=0;i<len1;i++){
 				for(j=0;j<len2;j++){
+					k=0; //reset!!!
 					while(i+k<len1 && j+k<len2 && rx1_buf[i+k]==rx2_buf[j+k]){
 						k++;
 					}
@@ -135,7 +136,7 @@ int main(void)
 				}
 			}
 			if(max){
-				for(i=imax;i<imax+k;i++){
+				for(i=imax;i<imax+max;i++){
 					tx_buf[i-imax]=rx1_buf[i];
 				}
 				HAL_UART_Transmit_DMA(&huart1,(uint8_t*)tx_buf,max);
@@ -144,11 +145,12 @@ int main(void)
 				tx_buf[0]='N';tx_buf[1]='O';tx_buf[2]='N';tx_buf[3]='E';
 				HAL_UART_Transmit_DMA(&huart1,(uint8_t*)tx_buf,4);
 			}
+			len1=0;len2=0;k=0;imax=0;max=0; //reset!!!and write inside 'if'!!!
 		}
-			HAL_UART_Receive_DMA(&huart1,(uint8_t*)c,1);
-		}
-  }
+		HAL_UART_Receive_DMA(&huart1,(uint8_t*)&c,1);
+	}
   /* USER CODE END 3 */
+}
 
 /**
   * @brief System Clock Configuration
@@ -275,10 +277,10 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart){ //receive successfully
 				flag2=1;
 			}
 			else{
-				HAL_UART_Receive_DMA(&huart1,(uint8_t*)c,1);
+				flag1=1; //set 1!!!
 			}
 		}
-		else{
+		else if(c!='\r'){ //
 			if(flag1){
 				rx2_buf[len2]=c;
 				len2++;
@@ -287,8 +289,8 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart){ //receive successfully
 				rx1_buf[len1]=c;
 				len1++;
 			}
-			HAL_UART_Receive_DMA(&huart1,(uint8_t*)c,1);
 		}
+		HAL_UART_Receive_DMA(&huart1,(uint8_t*)&c,1);
 	}
 }
 /* USER CODE END 4 */
