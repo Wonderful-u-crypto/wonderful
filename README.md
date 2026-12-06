@@ -3,9 +3,12 @@ homework3.1.1存放作业1的串口版：
 HAL_UART_Receive_DMA接收vofa传来的数据
 HAL_UART_RxCpltCallback判断有没有收到，收到rx_done置1
 CRC08_Calculate进行CRC8校验，所得crc和rx_buf[2]比较
-HAL_UART_Transmit_DMA返回结果
+HAL_UART_Transmit_DMA返回数据
 
 homework3.1.2存放作业1的虚拟串口版：
+CDC_Receive_FS里将所得数据复制给usb_rx_copy，并把usb_rx_done置1
+CRC08_Calculate进行CRC8校验，所得crc和usb_rx_copy[2]比较
+CDC_Transmit_FS返回数据
 
 homework3.2存放作业2：
 在HAL_UART_RxCpltCallback回调函数里面实现两个字符串的存放：
