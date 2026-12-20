@@ -141,6 +141,11 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+		if(flag)
+		{
+			flag=0;
+			CAN_send_CMD(0x114,&tx_header,tx_buf,0x01);
+		}
 	}
   /* USER CODE END 3 */
 }
