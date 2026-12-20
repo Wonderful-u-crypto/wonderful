@@ -16,5 +16,6 @@ CAN_send_CMD向另一个can发送信号
 HAL_GPIO_EXTI_Callback对开关进行消抖
 homework4.3_receive对应作业3与LED相连的板子：
 can_filter_init开启过滤器
-CAN_send_CMD向另一个can发送信号
-HAL_GPIO_EXTI_Callback对开关进行消抖
+HAL_CAN_RxFifo0MsgPendingCallback用于接受另一个can发来的信号
+situation=0表示2hz闪烁态，=1表示常亮态
+2hz表示周期0.5ms=500ms，即每250ms变换一次状态
