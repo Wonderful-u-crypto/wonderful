@@ -59,7 +59,7 @@ static void MX_CAN_Init(void);
 CAN_HandleTypeDef hcan;
 CAN_RxHeaderTypeDef rx_header; 
 volatile uint8_t flag=0;
-uint8_t situation=0; //0-blink 1-always
+uint8_t situation=1; //0-blink 1-always
 uint32_t count=0;
 
 void can_filter_init(void)
@@ -142,17 +142,17 @@ int main(void)
 		{
 				flag=0;
 				situation=1-situation;
-				if(situation)
-				{//always
-						HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_SET);
-				}
-				else
+				if(situation==0)
 				{//blink
 						count=HAL_GetTick();
 				}
 		}
-		if(situation==0)
-		{//blink
+		if(situation)
+		{//always
+			HAL_GPIO_WritePin(GPIOA,GPIO_PIN_5,GPIO_PIN_SET);
+		}
+		else
+		{
 				if(HAL_GetTick()-count>= 250)
 				{
 						count=HAL_GetTick();
