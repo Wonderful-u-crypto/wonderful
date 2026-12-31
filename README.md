@@ -1,21 +1,25 @@
-第4次作业存放在分支homework4中
-homework4.1对应作业1：
-用HAL_I2C_IsDeviceReady检测设备是否在线，
-HAL_I2C_Master_Transmit用于写入地址，
-HAL_I2C_Master_Receive用于读取数据，
-再把读到的数据拆为整数和三位小数，用HAL_UARRT_Transmit上传
+第5次作业存放在分支homework5中
+FreeRTOS中的vTaskDelay/vTaskDelayUntil可以让多任务协调工作
+Task文件夹中T1/2/3/4分别对应任务1的功能1/2/3/4
+舵机共三种状态：1归中  2手控  3上位机
 
-homework4.2对应作业2：
-用W25Q64_write写入数据：使能-擦除扇区-延时-使能-页编辑，
-用W25Q64_read读数据
-HAL_UART_RxCpltCallback中一个个字节存储，能存数/下电后的回显指令r
+main里面进行变量定义、启动tim2、启动串口和串口中断回调
 
-homework4.3_send对应作业3与开关相连的板子：
-can_filter_init开启过滤器
-CAN_send_CMD向另一个can发送信号
-HAL_GPIO_EXTI_Callback对开关进行消抖
-homework4.3_receive对应作业3与LED相连的板子：
-can_filter_init开启过滤器
-HAL_CAN_RxFifo0MsgPendingCallback用于接受另一个can发来的信号
-situation=0表示2hz闪烁态，=1表示常亮态
-2hz表示周期0.5ms=500ms，即每250ms变换一次状态
+T1：要实现电位器的ADC采集和开关消抖
+ADC采集对标状态2，ADC 0~4095 对应 目标角度 0~180度
+adc_angle=180*adc/4095
+开关消抖后，用switch实现状态切换：1->2->3->1
+
+T2：要实现舵机角度变化
+状态1：90度
+状态2：调到adc_angle
+状态3：调到vofa_angle
+舵机占空比CCR=500+2000*angle/180
+
+T3：要实现led状态切换
+状态1：1hz慢闪
+状态2：常亮
+状态3：5hz快闪
+
+T4：要实现接收串口数据并校验、回显
+对标状态3
