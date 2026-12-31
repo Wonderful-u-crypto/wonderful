@@ -13,7 +13,6 @@ void t3(void *argument)
 {
   uint8_t last_state=gimbal_state;
   uint32_t last_time=0;
-  uint8_t    led_on = 1;
   TickType_t lastWakeTime=xTaskGetTickCount();
 
   while(1)
